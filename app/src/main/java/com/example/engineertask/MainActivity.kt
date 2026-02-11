@@ -3,20 +3,33 @@ package com.example.engineertask
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MailOutline
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -34,7 +47,7 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppScreen() {
-    var isLoggedIn by remember { mutableStateOf(false) }
+    var isLoggedIn by remember { mutableStateOf(true) }
 
     if (isLoggedIn) {
         MainDashboardScreen(
@@ -123,129 +136,124 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
 fun MainDashboardScreen(onLogout: () -> Unit) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Главная панель") }
+            CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.primary,
+                ),
+                title = { Text("МОИ ЗАДАЧИ", maxLines = 1,
+                    overflow = TextOverflow.Ellipsis) },
+                navigationIcon = {
+                    IconButton(onClick = {onLogout()}) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Localized description"
+                        )
+                    }
+                },
+                actions =  {
+                    IconButton(onClick = {onLogout()}) {
+                        Icon(
+                            imageVector = Icons.Filled.Menu,
+                            contentDescription = "Localized description"
+                        )
+                    }
+                }
+
             )
         }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "Добро пожаловать!",
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = "Вы успешно вошли в систему",
-                fontSize = 18.sp,
-                color = Color.Green
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                InfoCard(
-                    title = "Аппараты",
-                    value = "42",
-                    color = Color.Blue,
-                    modifier = Modifier.weight(1f)
-                )
-
-                InfoCard(
-                    title = "Продажи",
-                    value = "1245",
-                    color = Color.Green,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Заменяем кнопки на обычные Button для упрощения
-                Button(
-                    onClick = { /* TODO */ },
-                    modifier = Modifier.fillMaxWidth()
+    )
+    {innerPadding->
+        Surface(modifier = Modifier.padding(innerPadding)) {
+            Column(modifier = Modifier.padding(20.dp).fillMaxSize().verticalScroll(rememberScrollState()))
+            {
+                Row(modifier = Modifier.padding(20.dp),
                 ) {
-                    Text("Просмотр аппаратов")
+                    Card(modifier = Modifier
+                        .size(80.dp, 120.dp)
+                        .background(Color.Blue),
+                    ){
+                        Box(modifier = Modifier.fillMaxSize()){
+                            Icon(Icons.Default.MailOutline,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                            Text("4", Modifier.align(Alignment.Center))
+                            Text("Всего", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+                        }
+                    }
+                    Spacer(modifier = Modifier.weight(.35f))
+                    Card(modifier = Modifier
+                        .size(80.dp, 120.dp)
+                        .background(Color.Blue),
+                    ){
+                        Box(modifier = Modifier.fillMaxSize()){
+                            Icon(Icons.Default.Star,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                            Text("1", Modifier.align(Alignment.Center))
+                            Text("Новые", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+
+                        }
+                    }
+                    Spacer(modifier = Modifier.weight(.35f))
+
+                    Card(modifier = Modifier
+                        .size(80.dp, 120.dp)
+                        .background(Color.Blue),
+                    ){
+                        Box(modifier = Modifier.fillMaxSize()){
+                            Icon(Icons.Default.Warning,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                            Text("1", Modifier.align(Alignment.Center))
+                            Text("Срочно", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+
+                        }
+                    }
+                }
+                Text("Активные задачи", Modifier.align(Alignment.CenterHorizontally))
+
+                Card(modifier = Modifier
+                    .size(280.dp, 150.dp),
+                ){
+                    Box(modifier = Modifier.fillMaxSize()){
+                        Icon(Icons.Default.MailOutline,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                        Text("4", Modifier.align(Alignment.Center))
+                        Text("Всего", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+                    }
+                }
+                Spacer(modifier = Modifier.height(25.dp))
+                Card(modifier = Modifier
+                    .size(280.dp, 150.dp),
+                ){
+                    Box(modifier = Modifier.fillMaxSize()){
+                        Icon(Icons.Default.Star,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                        Text("1", Modifier.align(Alignment.Center))
+                        Text("Новые", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+
+                    }
+                }
+                Spacer(modifier = Modifier.height(25.dp))
+
+                Card(modifier = Modifier
+                    .size(280.dp, 150.dp)
+                ){
+                    Box(modifier = Modifier.fillMaxSize()){
+                        Icon(Icons.Default.Warning,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                        Text("1", Modifier.align(Alignment.Center))
+                        Text("Срочно", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+
+                    }
                 }
 
-                Button(
-                    onClick = { /* TODO */ },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Отчеты")
+                Spacer(modifier = Modifier.height(25.dp))
+                Card(modifier = Modifier
+                    .size(280.dp, 150.dp)
+
+                ){
+                    Box(modifier = Modifier.fillMaxSize()){
+                        Icon(Icons.Default.Warning,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
+                        Text("1", Modifier.align(Alignment.Center))
+                        Text("Срочно", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+
+                    }
                 }
 
-                Button(
-                    onClick = { /* TODO */ },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Настройки")
-                }
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(
-                onClick = onLogout,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Red
-                )
-            ) {
-                Text("Выйти")
-            }
-        }
-    }
-}
-
-@Composable
-fun InfoCard(
-    title: String,
-    value: String,
-    color: Color,
-    modifier: Modifier = Modifier
-) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = color.copy(alpha = 0.1f)
-        )
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = value,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-                color = color
-            )
-
-            Text(
-                text = title,
-                fontSize = 14.sp,
-                color = Color.Gray
-            )
         }
     }
 }
-
-// УДАЛЕНО: функция ActionButton, которая использовала устаревший API
-// Вместо нее используем обычные Button
