@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
@@ -154,7 +155,7 @@ fun MainDashboardScreen(onLogout: () -> Unit) {
                 actions =  {
                     IconButton(onClick = {onLogout()}) {
                         Icon(
-                            imageVector = Icons.Filled.Menu,
+                            imageVector = Icons.Filled.AccountBox,
                             contentDescription = "Localized description"
                         )
                     }
@@ -207,13 +208,19 @@ fun MainDashboardScreen(onLogout: () -> Unit) {
                 }
                 Text("Активные задачи", Modifier.align(Alignment.CenterHorizontally))
 
+                Spacer(modifier = Modifier.height(25.dp))
+
+
                 Card(modifier = Modifier
                     .size(280.dp, 150.dp),
                 ){
                     Box(modifier = Modifier.fillMaxSize()){
-                        Icon(Icons.Default.MailOutline,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
-                        Text("4", Modifier.align(Alignment.Center))
-                        Text("Всего", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+                        Text("Название: Mark-2  " +
+                                "Тип: Аварийное " +
+                                "Адресс: Ул. Пятигорская 64 " +
+                                "Статус: Новая " +
+                                "Дата: 25.05.2025 " +
+                                "Приоритет: Средний", Modifier.align(Alignment.Center))
                     }
                 }
                 Spacer(modifier = Modifier.height(25.dp))
@@ -221,37 +228,62 @@ fun MainDashboardScreen(onLogout: () -> Unit) {
                     .size(280.dp, 150.dp),
                 ){
                     Box(modifier = Modifier.fillMaxSize()){
-                        Icon(Icons.Default.Star,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
-                        Text("1", Modifier.align(Alignment.Center))
-                        Text("Новые", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
-
-                    }
-                }
-                Spacer(modifier = Modifier.height(25.dp))
-
-                Card(modifier = Modifier
-                    .size(280.dp, 150.dp)
-                ){
-                    Box(modifier = Modifier.fillMaxSize()){
-                        Icon(Icons.Default.Warning,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
-                        Text("1", Modifier.align(Alignment.Center))
-                        Text("Срочно", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
-
+                        Text("Название: Mark-2  " +
+                                "Тип: Аварийное " +
+                                "Адресс: Ул. Пятигорская 64 " +
+                                "Статус: Новая " +
+                                "Дата: 25.05.2025 " +
+                                "Приоритет: Средний", Modifier.align(Alignment.Center))
                     }
                 }
 
                 Spacer(modifier = Modifier.height(25.dp))
                 Card(modifier = Modifier
-                    .size(280.dp, 150.dp)
-
+                    .size(280.dp, 150.dp),
                 ){
                     Box(modifier = Modifier.fillMaxSize()){
-                        Icon(Icons.Default.Warning,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
-                        Text("1", Modifier.align(Alignment.Center))
-                        Text("Срочно", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
-
+                        Text("Название: Mark-2  " +
+                                "Тип: Аварийное " +
+                                "Адресс: Ул. Пятигорская 64 " +
+                                "Статус: Новая " +
+                                "Дата: 25.05.2025 " +
+                                "Приоритет: Средний", Modifier.align(Alignment.Center))
                     }
                 }
+
+                Spacer(modifier = Modifier.height(25.dp))
+                Card(modifier = Modifier
+                    .size(280.dp, 150.dp),
+                ){
+                    Box(modifier = Modifier.fillMaxSize()){
+                        Text("Название: Mark-2  " +
+                                "Тип: Аварийное " +
+                                "Адресс: Ул. Пятигорская 64 " +
+                                "Статус: Новая " +
+                                "Дата: 25.05.2025 " +
+                                "Приоритет: Средний", Modifier.align(Alignment.Center))
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(25.dp))
+
+                Text("Выполненные задачи", Modifier.align(Alignment.CenterHorizontally))
+
+                Spacer(modifier = Modifier.height(25.dp))
+
+                Card(modifier = Modifier
+                    .size(280.dp, 150.dp),
+                ){
+                    Box(modifier = Modifier.fillMaxSize()){
+                        Text("Название: Mark-2  " +
+                                "Тип: Аварийное " +
+                                "Адресс: Ул. Пятигорская 64 " +
+                                "Статус: Новая " +
+                                "Дата: 25.05.2025 " +
+                                "Приоритет: Средний", Modifier.align(Alignment.Center))
+                    }
+                }
+
 
             }
         }
