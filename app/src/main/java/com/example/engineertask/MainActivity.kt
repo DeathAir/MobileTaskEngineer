@@ -1,4 +1,4 @@
-package com.example.engineertask
+package com.example.mytestmobileproject
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -12,12 +12,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.AccountBox
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MailOutline
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
@@ -135,6 +141,8 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainDashboardScreen(onLogout: () -> Unit) {
+
+    var expanded by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -152,12 +160,92 @@ fun MainDashboardScreen(onLogout: () -> Unit) {
                         )
                     }
                 },
-                actions =  {
-                    IconButton(onClick = {onLogout()}) {
-                        Icon(
-                            imageVector = Icons.Filled.AccountBox,
-                            contentDescription = "Localized description"
-                        )
+                actions = {
+                    Box {
+                        IconButton(onClick = { expanded = true }) {
+                            Icon(
+                                imageVector = Icons.Filled.AccountCircle,
+                                contentDescription = "Меню аккаунта"
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = expanded,
+                            onDismissRequest = { expanded = false },
+                            modifier = Modifier.width(200.dp)
+                        ) {
+                            // Шапка меню с информацией о пользователе
+                            Column(
+                                modifier = Modifier.padding(16.dp)
+                            ) {
+                                Text(
+                                    "Иван Петров",
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    "ivan@email.com",
+                                    fontSize = 12.sp,
+                                    color = Color.Gray
+                                )
+                            }
+
+                            Divider()
+
+                            DropdownMenuItem(
+                                text = { Text("Профиль") },
+                                onClick = { expanded = false },
+                                leadingIcon = {
+                                    Icon(Icons.Default.Person, contentDescription = null)
+                                }
+                            )
+
+                            DropdownMenuItem(
+                                text = { Text("Мои задачи") },
+                                onClick = { expanded = false },
+                                leadingIcon = {
+                                    Icon(Icons.Default.Info, contentDescription = null)
+                                }
+                            )
+
+                            DropdownMenuItem(
+                                text = { Text("Настройки") },
+                                onClick = { expanded = false },
+                                leadingIcon = {
+                                    Icon(Icons.Default.Settings, contentDescription = null)
+                                }
+                            )
+
+                            DropdownMenuItem(
+                                text = { Text("Помощь") },
+                                onClick = { expanded = false },
+                                leadingIcon = {
+                                    Icon(Icons.Default.Notifications, contentDescription = null)
+                                }
+                            )
+
+                            Divider()
+
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        "Выйти",
+                                        color = Color.Red
+                                    )
+                                },
+                                onClick = {
+                                    expanded = false
+                                    onLogout()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Default.ExitToApp,
+                                        contentDescription = null,
+                                        tint = Color.Red
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -178,6 +266,7 @@ fun MainDashboardScreen(onLogout: () -> Unit) {
                             Icon(Icons.Default.MailOutline,null, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
                             Text("4", Modifier.align(Alignment.Center))
                             Text("Всего", Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp))
+
                         }
                     }
                     Spacer(modifier = Modifier.weight(.35f))
